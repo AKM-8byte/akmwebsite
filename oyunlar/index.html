@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunlar · AKM</title>
+  <meta name="i18n-title" content="games.title">
+  <meta name="description" content="Oynadığım, bitirdiğim ve sırada bekleyen oyunlar — puanlarım ve yorumlarımla.">
+  <meta name="theme-color" content="#0d1428">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.igdb.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Overpass:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/archive.css">
+  <link rel="stylesheet" href="../assets/css/scene.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="road page page--games">
+  <header id="site-header"></header>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <main>
+    <section class="archive-hero wrap">
+      <span class="sign-tag" data-i18n="nav.games"></span>
+      <div class="archive-hero__row">
+        <h1 class="display" data-i18n-html="games.h1">Kaydet, devam et, <em>bir daha.</em></h1>
+        <p class="lead" data-i18n="games.lead"></p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <div class="wrap">
+      <div class="toolbar" id="toolbar">
+        <div class="tabs" id="tabs" role="tablist" data-i18n-label="games.byStatus"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <span class="visually-hidden" data-i18n="games.searchLabel"></span>
+          <input id="q" type="search" data-i18n-placeholder="games.search" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button class="filters-btn" id="filters-btn" type="button" aria-expanded="false" aria-controls="filters"><span data-i18n="filter.button">Filtrele</span><b></b></button>
+        <div class="filters" id="filters">
+          <select class="select" id="genre" data-i18n-label="filter.genre"><option value="" data-i18n="films.allGenres"></option></select>
+          <select class="select" id="sort" data-i18n-label="filter.sort">
+            <option value="recent" data-i18n="sort.latest"></option>
+            <option value="rating" data-i18n="sort.rating"></option>
+            <option value="status" data-i18n="sort.status"></option>
+            <option value="title" data-i18n="sort.title"></option>
+          </select>
+          <button class="toggle" id="fav" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.5 1.1 4.4 2.6.9-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+            <span data-i18n="filter.liked">Beğendiklerim</span>
+          </button>
+        </div>
+      </div>
+      <p class="result-line" id="result" aria-live="polite"></p>
+      <div id="extra"></div>
+      <section class="grid" id="grid" aria-label="Games"></section>
+    </div>
+  </main>
+
+  <div id="scene-root"></div>
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/pages/games.js"></script>
+</body>
+</html>

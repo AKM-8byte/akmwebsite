@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKM · Kişisel arşiv</title>
+  <meta name="i18n-title" content="home.title">
+  <meta name="google-site-verification" content="oQ3zdxAiT4rO2-2P-f3Omdr8gxQaS2PXQKJ0WzMb9X4" />
+  <meta name="description" content="İzlediğim filmler, oynadığım oyunlar ve yaptığım projeler — hepsi tek bir yerde.">
+  <meta name="theme-color" content="#16203a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="road">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="view">
+      <div class="view__photo" aria-hidden="true"></div>
+
+      <div class="wrap view__inner">
+        <div class="view__who">
+          <h1 class="view__title">Ahmet</h1>
+          <p class="view__lead"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stop stop--films">
+      <section aria-labelledby="h-films">
+        <div class="cinema">
+          <div class="cinema__head">
+            <a class="sign" href="filmler/"><h2 class="sign__line" id="h-films"><b data-i18n="nav.films"></b><i id="c-films">—</i></h2></a>
+            <p class="stop__lead" data-i18n="road.films"></p>
+          </div>
+          <div class="cinema__scene">
+            <img class="cinema__art" src="assets/img/drivein.jpg" alt="">
+            <div class="screen"><img id="shot" alt=""></div>
+          </div>
+          <figure class="subtitle">
+            <blockquote id="quote" lang="tr"></blockquote>
+            <figcaption id="cite"></figcaption>
+            <div class="screen__nav">
+              <button type="button" class="btn" id="prev" data-i18n="road.prev"></button>
+              <button type="button" class="btn" id="next" data-i18n="road.next"></button>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <div class="stop stop--games">
+      <section class="wrap" aria-labelledby="h-games">
+        <a class="sign" href="oyunlar/"><h2 class="sign__line" id="h-games"><b data-i18n="nav.games"></b><i id="c-games">—</i></h2></a>
+        <p class="stop__lead" data-i18n="road.games"></p>
+        <ul class="posters" id="posters"></ul>
+      </section>
+    </div>
+
+    <div class="stop stop--projects">
+      <section class="wrap" aria-labelledby="h-projects">
+        <a class="sign" href="projeler/"><h2 class="sign__line" id="h-projects"><b data-i18n="nav.projects"></b><i id="c-projects">—</i></h2></a>
+        <p class="stop__lead" data-i18n="road.projects"></p>
+        <ul class="bench" id="bench"></ul>
+      </section>
+    </div>
+
+    <div class="stop stop--me">
+      <section class="wrap me" id="hakkimda">
+        <h2 data-i18n="home.about"></h2>
+        <p class="me__intro" data-i18n="road.me.intro"></p>
+        <dl class="me__list">
+          <div><dt data-i18n="road.me.q1"></dt><dd data-i18n="road.me.a1"></dd></div>
+          <div><dt data-i18n="road.me.q2"></dt><dd data-i18n="road.me.a2"></dd></div>
+          <div><dt data-i18n="road.me.q4"></dt><dd data-i18n="road.me.a4"></dd></div>
+        </dl>
+        <div class="me__links" id="links"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>
