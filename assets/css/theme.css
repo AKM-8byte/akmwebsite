@@ -1,0 +1,42 @@
+/* Yol teması: bütün sayfaların ortak renkleri, yazı tipi ve başlığı. */
+body.road {
+  --bg: #0d1428; --bg-2: #111a33; --surface: #18223f; --surface-2: #222e52;
+  --text: #e8ecf2; --muted: #a9b4cb; --faint: #7f8bab; --line: rgba(232,236,242,.14); --line-strong: rgba(232,236,242,.3);
+  --accent: #f0a860; --accent-soft: rgba(240,168,96,.16); --sign: #1553a1; --tail: #ff4a3d;
+  --font-display: 'Overpass', system-ui, sans-serif; --font-ui: 'Overpass', system-ui, sans-serif; --font-mono: 'Overpass', system-ui, sans-serif;
+}
+.road .display { font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
+.road .display em { font-style: normal; }
+/* Başlığın kendi rengi ve çizgisi yok: manzaranın üstünde durur, kaydırınca yumuşak bir gölge iner. */
+.road .site-header, .road .site-header.is-scrolled { background: transparent; border-color: transparent; backdrop-filter: none; }
+.road .site-header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -32px; pointer-events: none; background: linear-gradient(rgba(8,12,26,.55), rgba(8,12,26,0)); }
+.road .site-header.is-scrolled::before { inset-block-end: -18px; background: linear-gradient(var(--bg) var(--header-h), rgba(13,20,40,0)); }
+.road .site-header.menu-open { background: #0d1428; }
+.road .site-footer__big { display: none; }
+@media (max-width: 760px) {
+  .road .nav { background: #0d1428; visibility: hidden; }
+  .road .menu-open .nav { visibility: visible; }
+}
+
+/* Bölüm sayfaları: durağın resmi başlığın arkasında, üstünde yol tabelası. */
+.page--films { --art: url('../img/drivein.jpg'); }
+.page--games { --art: url('../img/western.jpg'); }
+.page--projects { --art: url('../img/garage.jpg'); }
+.page .archive-hero { position: relative; isolation: isolate; margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + clamp(48px, 9vw, 120px)); }
+.page .archive-hero::before {
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
+  background: linear-gradient(rgba(13,20,40,.35), rgba(13,20,40,.6) 55%, var(--bg)), var(--art) center / cover;
+}
+.page .archive-hero h1, .page .archive-hero .lead { text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.page .archive-hero .lead { color: var(--text); }
+.page .archive-hero h1 { font-size: clamp(42px, 6.5vw, 88px); }
+.sign-tag { justify-self: start; background: var(--sign); color: #fff; font-size: 22px; font-weight: 800; padding: 12px 22px; border-radius: 12px; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff, 0 12px 26px rgba(0,0,0,.45); }
+.page .stats { background: rgba(13,20,40,.7); border-radius: 12px; padding-inline: 20px; border-color: transparent; }
+.page .stats:empty { display: none; }
+.page .project__title { font-weight: 800; line-height: 1.05; }
+.page .stat b, .page .stub__title, .page .spot__title, .page .fallback b { font-weight: 800; }
+
+/* Arama çubuğu menüyle tek parça: tam genişlikte aynı zemin, aradan afiş görünmez. */
+.road .toolbar { background: none; }
+.road .toolbar::before { content: ''; position: absolute; z-index: -1; inset: -14px calc(50% - 50vw) -16px; pointer-events: none; background: linear-gradient(var(--bg) calc(100% - 16px), rgba(13,20,40,0)); }
+html:has(> body.page), .road.page { overflow-x: clip; }
